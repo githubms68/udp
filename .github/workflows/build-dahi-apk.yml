@@ -452,6 +452,10 @@ jobs:
 
       - name: 编译（make release）
         working-directory: trime
+        env:
+          # 测试期只出 arm64 两个包（plain + plus），编译时间砍掉一大半；
+          # 正式发版时删掉这两行即可恢复 5 个包（4 个 ABI 的 plain + arm64 的 plus）。
+          BUILD_ABI: arm64-v8a
         run: |
           set -e
           T0=$(date +%s)
